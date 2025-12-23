@@ -1,0 +1,18 @@
+name: Build Docker Image      # 1. The Name
+on:                           # 2. The Trigger
+  push:
+    branches: [ "main" ]
+
+jobs:                         # 3. The Work Container
+  build:
+    runs-on: ubuntu-latest    # 4. The Computer
+    steps:                    # 5. The Checklist
+      - name: Checkout code
+        uses: actions/checkout@v3  # 6. The Pre-made Tool
+
+      - name: Build the Docker image
+        uses: docker/build-push-action@v5  # 7. The Tool (Changed from 'run')
+        with:
+          context: .              # Replaces "."
+          file: Dockerfile        # Replaces "--file Dockerfile"
+          push: false             # We are only building, not pushing
