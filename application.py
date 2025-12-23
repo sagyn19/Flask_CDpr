@@ -1,10 +1,13 @@
+import os
 from flask import Flask
 
-application = Flask(__name__)
+app = Flask(__name__)
 
-@application.route('/')
-def hello_world():
-    return "Hello MLOps! This is deployed via AWS CodeBuild."
+@app.route('/')
+def hello():
+    return "Hello from Dockerized Flask!"
 
-if __name__ == "__main__":
-    application.run(port=5000, debug=True)
+if __name__ == '__main__':
+    # Use PORT env variable if it exists, otherwise 5000
+    port = int(os.environ.get("PORT", 5000))
+    app.run(debug=True, host='0.0.0.0', port=port)
